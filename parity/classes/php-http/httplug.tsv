@@ -1,0 +1,12 @@
+# php-http/httplug at 5cad731844891a4c282f3f3e1b582c46839d22f4: upstream file	classes	code lines	status	rust files
+.php-cs-fixer.dist.php	-	12	n/a: coding-style tool configuration, not library code	
+src/Exception.php	Exception	5	ported	crates/httplug/src/exception.rs
+src/Exception/HttpException.php	HttpException	35	pending	
+src/Exception/NetworkException.php	NetworkException	12	ported	crates/httplug/src/exception/network_exception.rs
+src/Exception/RequestAwareTrait.php	RequestAwareTrait	14	ported	crates/httplug/src/exception.rs
+src/Exception/RequestException.php	RequestException	12	ported	crates/httplug/src/exception/request_exception.rs
+src/Exception/TransferException.php	TransferException	5	ported	crates/httplug/src/exception/transfer_exception.rs
+src/HttpAsyncClient.php	HttpAsyncClient	7	ported	crates/httplug/src/http_async_client.rs
+src/HttpClient.php	HttpClient	5	ported	crates/httplug/src/http_client.rs
+src/Promise/HttpFulfilledPromise.php	HttpFulfilledPromise	33	pending	
+src/Promise/HttpRejectedPromise.php	HttpRejectedPromise	36	pending	

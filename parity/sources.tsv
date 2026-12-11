@@ -1,0 +1,11 @@
+# rust file	package	upstream path	reference
+crates/httplug/src/exception.rs	php-http/httplug	src/Exception.php	5cad731844891a4c282f3f3e1b582c46839d22f4
+crates/httplug/src/exception.rs	php-http/httplug	src/Exception/RequestAwareTrait.php	5cad731844891a4c282f3f3e1b582c46839d22f4
+crates/httplug/src/exception/network_exception.rs	php-http/httplug	src/Exception/NetworkException.php	5cad731844891a4c282f3f3e1b582c46839d22f4
+crates/httplug/src/exception/request_exception.rs	php-http/httplug	src/Exception/RequestException.php	5cad731844891a4c282f3f3e1b582c46839d22f4
+crates/httplug/src/exception/transfer_exception.rs	php-http/httplug	src/Exception/TransferException.php	5cad731844891a4c282f3f3e1b582c46839d22f4
+crates/httplug/src/http_async_client.rs	php-http/httplug	src/HttpAsyncClient.php	5cad731844891a4c282f3f3e1b582c46839d22f4
+crates/httplug/src/http_client.rs	php-http/httplug	src/HttpClient.php	5cad731844891a4c282f3f3e1b582c46839d22f4
+crates/httplug/tests/exception/network_exception_spec.rs	php-http/httplug	spec/Exception/NetworkExceptionSpec.php	5cad731844891a4c282f3f3e1b582c46839d22f4
+crates/httplug/tests/exception/request_exception_spec.rs	php-http/httplug	spec/Exception/RequestExceptionSpec.php	5cad731844891a4c282f3f3e1b582c46839d22f4
+crates/httplug/tests/exception/transfer_exception_spec.rs	php-http/httplug	spec/Exception/TransferExceptionSpec.php	5cad731844891a4c282f3f3e1b582c46839d22f4
