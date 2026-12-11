@@ -1,0 +1,36 @@
+# php-http/httplug
+
+Private workspace crate: a port of `php-http/httplug` 2.4.1 (`5cad7318`),
+the HTTPlug client interfaces and exceptions, which symfony/http-client's
+`HttplugClient` uses. MIT; php-http/httplug copyright Eric GELOEN and the
+PHP HTTP Team. Unofficial.
+
+## Status
+
+| Upstream | Rust | Specs |
+|---|---|---|
+| `Exception`, `Exception\RequestAwareTrait` | `exception.rs` | (interface, trait) |
+| `Exception\TransferException` | `exception/transfer_exception.rs` | TransferExceptionSpec 2/2 |
+| `Exception\NetworkException` | `exception/network_exception.rs` | NetworkExceptionSpec 6/6 |
+| `Exception\RequestException` | `exception/request_exception.rs` | RequestExceptionSpec 6/6 |
+| `HttpClient`, `HttpAsyncClient` | `http_client.rs`, `http_async_client.rs` | (interfaces) |
+| `Exception\HttpException` | not ported | HttpExceptionSpec 4 pending |
+| `Promise\HttpFulfilledPromise`, `Promise\HttpRejectedPromise` | not ported | 19 pending |
+
+`parity/php-http/httplug.tsv`: 37 spec examples, 14 ported, 23 pending.
+Upstream tests with phpspec, so the parity manifest lists the `it_*`
+examples of `spec/` (`oracle/manifest.php`), and each Rust test has the
+example's name. The specs construct the exceptions with a Nyholm request
+(nyholm-psr7, a dev-dependency) where upstream uses a Prophecy double.
+
+## Rust shape
+
+- Each exception class is a type and a PHP object (`PhpObject`), so a
+  promise can be rejected with one: `into_value()`, `from_value()`.
+  `instance_of()` knows its parents (`TransferException`,
+  `\RuntimeException`, `\Exception`) and interfaces (`Http\Client\Exception`
+  and the PSR-18 ones). They implement psr-http-client's exception traits.
+- The request is a shared handle (`exception::Request`, an `Arc`), so
+  `getRequest()` gives back the same object.
+- `HttpAsyncClient::send_async_request()` returns a php-http-promise
+  `PromiseRef`, or the thrown `\Exception` as `Err`.

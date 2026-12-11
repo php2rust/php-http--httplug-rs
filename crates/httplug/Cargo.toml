@@ -1,0 +1,26 @@
+[package]
+name = "php-http-httplug"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+autotests = false
+description = "Port of php-http/httplug: the HTTPlug client interfaces and exceptions"
+
+[dependencies]
+php-http-promise = { workspace = true }
+php-value = { workspace = true }
+psr-http-client = { workspace = true }
+psr-http-message = { workspace = true }
+
+[dev-dependencies]
+# The request the specs construct the exceptions with (a Prophecy double
+# of RequestInterface upstream).
+nyholm-psr7 = { workspace = true }
+
+[lints]
+workspace = true
+
+[[test]]
+name = "main"
+path = "tests/main.rs"
