@@ -14,10 +14,11 @@ PHP HTTP Team. Unofficial.
 | `Exception\NetworkException` | `exception/network_exception.rs` | NetworkExceptionSpec 6/6 |
 | `Exception\RequestException` | `exception/request_exception.rs` | RequestExceptionSpec 6/6 |
 | `HttpClient`, `HttpAsyncClient` | `http_client.rs`, `http_async_client.rs` | (interfaces) |
-| `Exception\HttpException` | not ported | HttpExceptionSpec 4 pending |
-| `Promise\HttpFulfilledPromise`, `Promise\HttpRejectedPromise` | not ported | 19 pending |
+| `Exception\HttpException` | `exception/http_exception.rs` | HttpExceptionSpec 4/4 |
+| `Promise\HttpFulfilledPromise` | `promise/http_fulfilled_promise.rs` | HttpFulfilledPromiseSpec 9/9 |
+| `Promise\HttpRejectedPromise` | `promise/http_rejected_promise.rs` | HttpRejectedPromiseSpec 10/10 |
 
-`parity/php-http/httplug.tsv`: 37 spec examples, 14 ported, 23 pending.
+`parity/php-http/httplug.tsv`: 37 spec examples, 37 ported.
 Upstream tests with phpspec, so the parity manifest lists the `it_*`
 examples of `spec/` (`oracle/manifest.php`), and each Rust test has the
 example's name. The specs construct the exceptions with a Nyholm request
@@ -31,6 +32,16 @@ example's name. The specs construct the exceptions with a Nyholm request
   `\RuntimeException`, `\Exception`) and interfaces (`Http\Client\Exception`
   and the PSR-18 ones). They implement psr-http-client's exception traits.
 - The request is a shared handle (`exception::Request`, an `Arc`), so
-  `getRequest()` gives back the same object.
+  `getRequest()` gives back the same object; `HttpException`'s response is
+  one too (`exception::Response`), and its code is the response's status
+  code.
+- `HttpFulfilledPromise` and `HttpRejectedPromise` are php-http-promise
+  promises (`Promise`, PHP objects, known to `as_promise()`). Their values
+  are PHP values: the response is an object that is `instanceof
+  Psr\Http\Message\ResponseInterface` (symfony-rs's `Psr7ResponseObject`,
+  say), the exception an `Http\Client\Exception`. A value of another type
+  is PHP's `\TypeError` (`Err`, never caught by a promise); its message
+  lacks PHP's `called in %s on line %d`. As upstream, `then()` catches only
+  an `Http\Client\Exception`; any other exception goes through as `Err`.
 - `HttpAsyncClient::send_async_request()` returns a php-http-promise
   `PromiseRef`, or the thrown `\Exception` as `Err`.
