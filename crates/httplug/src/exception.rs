@@ -13,8 +13,9 @@ use std::sync::Arc;
 
 use php_value::{PhpObject, PhpString, Value};
 use psr_http_client::ClientExceptionInterface;
-use psr_http_message::RequestInterface;
+use psr_http_message::{RequestInterface, ResponseInterface};
 
+pub mod http_exception;
 pub mod network_exception;
 pub mod request_exception;
 pub mod transfer_exception;
@@ -28,6 +29,10 @@ const CLIENT_EXCEPTION_INTERFACE: &str = "Psr\\Http\\Client\\ClientExceptionInte
 /// A request an exception holds (`RequestAwareTrait`): the same object
 /// `getRequest()` gives back.
 pub type Request = Arc<dyn RequestInterface + Send + Sync>;
+
+/// A response an exception holds ([`http_exception::HttpException`]):
+/// the same object `getResponse()` gives back.
+pub type Response = Arc<dyn ResponseInterface + Send + Sync>;
 
 /// `Http\Client\Exception`: an HTTPlug exception.
 pub trait Exception: ClientExceptionInterface + PhpObject {
