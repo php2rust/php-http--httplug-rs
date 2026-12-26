@@ -13,7 +13,8 @@ use std::sync::{Arc, Weak};
 
 use php_http_promise::promise::{PROMISE_METHODS, call_promise_method, register_promise_type};
 use php_http_promise::{Callback, PROMISE_INTERFACE, Promise, PromiseRef, State, Throws};
-use php_value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value as php_value;
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
 use psr_http_message::RESPONSE_INTERFACE;
 
 use crate::exception::is_exception;

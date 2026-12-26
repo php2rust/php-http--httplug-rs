@@ -12,7 +12,7 @@
 pub mod http_fulfilled_promise;
 pub mod http_rejected_promise;
 
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, PhpString, Thrown, Value};
 
 /// `\TypeError` for an argument of the wrong type. PHP adds where the
 /// call was made (`called in %s on line %d`), which Rust cannot know.

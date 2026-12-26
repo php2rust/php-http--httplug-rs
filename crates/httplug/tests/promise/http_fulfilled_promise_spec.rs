@@ -13,9 +13,9 @@
 
 use std::sync::Arc;
 
-use php_http_httplug::{HttpFulfilledPromise, HttpRejectedPromise, TransferException};
 use php_http_promise::{FULFILLED, PROMISE_INTERFACE, Promise, REJECTED, callback};
-use php_value::{PhpObject, Value};
+use php2rs_compatibility_tools::value::{PhpObject, Value};
+use php2rs_php_http_httplug::{HttpFulfilledPromise, HttpRejectedPromise, TransferException};
 
 use super::{is_response, plain_exception, response, same};
 

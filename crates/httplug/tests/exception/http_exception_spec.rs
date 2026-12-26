@@ -15,11 +15,11 @@
 use std::sync::Arc;
 
 use nyholm_psr7::{Request, Response};
-use php_http_httplug::exception::{
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject};
+use php2rs_php_http_httplug::exception::{
     Exception, Request as RequestHandle, Response as ResponseHandle,
 };
-use php_http_httplug::{HttpException, RequestException};
-use php_value::{PhpArray, PhpObject};
+use php2rs_php_http_httplug::{HttpException, RequestException};
 
 fn request(uri: &str) -> RequestHandle {
     Arc::new(Request::create(b"GET", uri).unwrap())

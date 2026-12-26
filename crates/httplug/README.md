@@ -1,6 +1,6 @@
 # php-http/httplug
 
-Private workspace crate: a port of `php-http/httplug` 2.4.1 (`5cad7318`),
+A port of `php-http/httplug` 2.4.1 (`5cad7318`),
 the HTTPlug client interfaces and exceptions, which symfony/http-client's
 `HttplugClient` uses. MIT; php-http/httplug copyright Eric GELOEN and the
 PHP HTTP Team. Unofficial.

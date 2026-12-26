@@ -9,7 +9,7 @@ mod http_rejected_promise_spec;
 use std::{fmt, ptr};
 
 use nyholm_psr7::Response;
-use php_value::{PhpArray, PhpObject, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Value};
 use psr_http_message::RESPONSE_INTERFACE;
 
 /// A PSR-7 response as a PHP object (a Prophecy double of
