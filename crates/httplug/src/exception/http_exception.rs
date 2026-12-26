@@ -6,7 +6,7 @@
 
 use std::{error, fmt};
 
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, PhpString, Thrown, Value};
 use psr_http_client::{ClientExceptionInterface, RequestExceptionInterface};
 use psr_http_message::RequestInterface;
 

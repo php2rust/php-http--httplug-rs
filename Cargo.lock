@@ -74,41 +74,73 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
-name = "nyholm-psr7"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/nyholm--psr7-rs?branch=main#313e2c5c14e3d3711b9ef01bf9dae29ee566a6de"
-dependencies = [
- "php2rust-value",
- "psr-http-factory",
- "psr-http-message",
-]
-
-[[package]]
 name = "php-http-httplug"
 version = "0.1.0"
 dependencies = [
- "nyholm-psr7",
- "php-http-promise",
- "php2rust-value",
- "psr-http-client",
- "psr-http-message",
+ "php2rs-php-http-httplug",
 ]
 
 [[package]]
-name = "php-http-promise"
+name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/php-http--promise-rs?branch=main#51e7ec308d026cff9ea67737dce65a6f3651b579"
-dependencies = [
- "php2rust-value",
-]
-
-[[package]]
-name = "php2rust-value"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#64ae3a862ce7234a4c480b92d72293182657402c"
 dependencies = [
  "getrandom",
  "jiff",
+]
+
+[[package]]
+name = "php2rs-nyholm-psr7"
+version = "0.1.0+1.8.3"
+source = "git+https://github.com/php2rust/nyholm--psr7-rs?branch=main#f41e995582b3afa1b6b6e3d1af8e55ff95127df2"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-php-fig-http-factory",
+ "php2rs-php-fig-http-message",
+]
+
+[[package]]
+name = "php2rs-php-fig-http-client"
+version = "0.1.0+1.0.3"
+source = "git+https://github.com/php2rust/php-fig--http-client-rs?branch=main#3fd9a51cdc9f743d0dbda2f263f9ce392e97e22b"
+dependencies = [
+ "php2rs-php-fig-http-message",
+]
+
+[[package]]
+name = "php2rs-php-fig-http-factory"
+version = "0.1.0+1.1.0"
+source = "git+https://github.com/php2rust/php-fig--http-factory-rs?branch=main#89d525de9288c4b8f9df08fce0ed95a7e1f99abb"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-php-fig-http-message",
+]
+
+[[package]]
+name = "php2rs-php-fig-http-message"
+version = "0.1.0+2.0"
+source = "git+https://github.com/php2rust/php-fig--http-message-rs?branch=main#d91eaaa085275d7247ed3a29b0447ba27c392258"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-php-http-httplug"
+version = "0.1.0+2.4.1"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-nyholm-psr7",
+ "php2rs-php-fig-http-client",
+ "php2rs-php-fig-http-message",
+ "php2rs-php-http-promise",
+]
+
+[[package]]
+name = "php2rs-php-http-promise"
+version = "0.1.0+1.3.1"
+source = "git+https://github.com/php2rust/php-http--promise-rs?branch=main#b3fcd1883c7d3eaf6cc89c44269c34bc6ac8af78"
+dependencies = [
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]
@@ -133,31 +165,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
 dependencies = [
  "unicode-ident",
-]
-
-[[package]]
-name = "psr-http-client"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/php-fig--http-client-rs?branch=main#2c9d72a37dc44aefa1a30de1d7b87ed61ddcead2"
-dependencies = [
- "psr-http-message",
-]
-
-[[package]]
-name = "psr-http-factory"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/php-fig--http-factory-rs?branch=main#9e662a1fc8d0ff1e9c89b2ae2372d4d1aa6170bd"
-dependencies = [
- "php2rust-value",
- "psr-http-message",
-]
-
-[[package]]
-name = "psr-http-message"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/php-fig--http-message-rs?branch=main#0b672e63dfb00ea48ae44a4d0bda418a49286055"
-dependencies = [
- "php2rust-value",
 ]
 
 [[package]]

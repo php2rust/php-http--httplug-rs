@@ -5,9 +5,9 @@
 //!
 //! Upstream: php-http/httplug spec/Exception/TransferExceptionSpec.php
 
-use php_http_httplug::TransferException;
-use php_http_httplug::exception::EXCEPTION_INTERFACE;
-use php_value::PhpObject;
+use php2rs_compatibility_tools::value::PhpObject;
+use php2rs_php_http_httplug::TransferException;
+use php2rs_php_http_httplug::exception::EXCEPTION_INTERFACE;
 
 #[test]
 fn it_is_a_runtime_exception() {

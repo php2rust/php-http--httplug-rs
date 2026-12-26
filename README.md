@@ -21,6 +21,9 @@ documented scope.
 
 An unofficial Rust port of [php-http/httplug](https://github.com/php-http/httplug) 2.4.1, the HTTPlug client interfaces and exceptions, which symfony/http-client's `HttplugClient` uses. It builds on [php-http--promise-rs](https://github.com/php2rust/php-http--promise-rs), [php-fig--http-client-rs](https://github.com/php2rust/php-fig--http-client-rs) and [php-fig--http-message-rs](https://github.com/php2rust/php-fig--http-message-rs). The upstream revision is pinned in `parity/packages.tsv`; the [crate README](crates/httplug/README.md) lists its contract and status.
 
+The differences from PHP, with their reasons and tests, are in
+[docs/differences.md](docs/differences.md).
+
 ## Checks
 
 There is no hosted CI. Run every gate locally, from any directory:

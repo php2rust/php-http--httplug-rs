@@ -15,7 +15,8 @@ use php_http_promise::promise::{PROMISE_METHODS, call_promise_method, register_p
 use php_http_promise::{
     Callback, PROMISE_INTERFACE, Promise, PromiseRef, State, Throws, as_promise,
 };
-use php_value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value as php_value;
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
 
 use crate::exception::{EXCEPTION_INTERFACE, is_exception};
 use crate::promise::argument_type_error;

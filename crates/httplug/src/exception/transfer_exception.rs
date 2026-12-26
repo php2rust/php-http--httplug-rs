@@ -5,7 +5,7 @@
 
 use std::{error, fmt};
 
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, PhpString, Thrown, Value};
 use psr_http_client::ClientExceptionInterface;
 
 use crate::exception::{EXCEPTION_METHODS, Exception, call_exception_method, instance_of};

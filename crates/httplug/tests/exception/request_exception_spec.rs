@@ -15,9 +15,9 @@ use std::ptr;
 use std::sync::Arc;
 
 use nyholm_psr7::Request;
-use php_http_httplug::exception::Request as RequestHandle;
-use php_http_httplug::{NetworkException, RequestException, TransferException};
-use php_value::PhpObject;
+use php2rs_compatibility_tools::value::PhpObject;
+use php2rs_php_http_httplug::exception::Request as RequestHandle;
+use php2rs_php_http_httplug::{NetworkException, RequestException, TransferException};
 use psr_http_client::{ClientExceptionInterface, RequestExceptionInterface};
 
 fn request() -> RequestHandle {

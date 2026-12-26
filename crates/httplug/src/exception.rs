@@ -11,7 +11,7 @@
 
 use std::sync::Arc;
 
-use php_value::{PhpObject, PhpString, Value};
+use php2rs_compatibility_tools::value::{PhpObject, PhpString, Value};
 use psr_http_client::ClientExceptionInterface;
 use psr_http_message::{RequestInterface, ResponseInterface};
 
@@ -95,9 +95,9 @@ macro_rules! request_exception_class {
     ($name:ident, $class:literal, $psr_const:literal, $psr_trait:ident, $as_psr:ident) => {
         #[doc = concat!("`", $class, "`.")]
         pub struct $name {
-            message: php_value::PhpString,
+            message: php2rs_compatibility_tools::value::PhpString,
             request: $crate::exception::Request,
-            previous: Option<php_value::Value>,
+            previous: Option<php2rs_compatibility_tools::value::Value>,
         }
 
         impl $name {
@@ -107,9 +107,9 @@ macro_rules! request_exception_class {
             /// `new X($message, $request, $previous)`: code 0; the
             /// previous exception is an `\Exception`.
             pub fn new(
-                message: impl Into<php_value::PhpString>,
+                message: impl Into<php2rs_compatibility_tools::value::PhpString>,
                 request: $crate::exception::Request,
-                previous: Option<php_value::Value>,
+                previous: Option<php2rs_compatibility_tools::value::Value>,
             ) -> Self {
                 Self {
                     message: message.into(),
@@ -124,12 +124,12 @@ macro_rules! request_exception_class {
             }
 
             /// The exception as a PHP object.
-            pub fn into_value(self) -> php_value::Value {
-                php_value::Value::new_object(self)
+            pub fn into_value(self) -> php2rs_compatibility_tools::value::Value {
+                php2rs_compatibility_tools::value::Value::new_object(self)
             }
 
             /// The exception a PHP object holds, if it is one.
-            pub fn from_value(value: &php_value::Value) -> Option<&Self> {
+            pub fn from_value(value: &php2rs_compatibility_tools::value::Value) -> Option<&Self> {
                 value.as_object()?.downcast_ref()
             }
         }
@@ -154,7 +154,7 @@ macro_rules! request_exception_class {
         impl std::error::Error for $name {}
 
         impl $crate::exception::Exception for $name {
-            fn message(&self) -> &php_value::PhpString {
+            fn message(&self) -> &php2rs_compatibility_tools::value::PhpString {
                 &self.message
             }
 
@@ -162,7 +162,7 @@ macro_rules! request_exception_class {
                 0
             }
 
-            fn previous(&self) -> Option<&php_value::Value> {
+            fn previous(&self) -> Option<&php2rs_compatibility_tools::value::Value> {
                 self.previous.as_ref()
             }
         }
@@ -179,13 +179,13 @@ macro_rules! request_exception_class {
             }
         }
 
-        impl php_value::PhpObject for $name {
+        impl php2rs_compatibility_tools::value::PhpObject for $name {
             fn class(&self) -> &str {
                 Self::CLASS
             }
 
-            fn properties(&self) -> php_value::PhpArray {
-                php_value::PhpArray::new()
+            fn properties(&self) -> php2rs_compatibility_tools::value::PhpArray {
+                php2rs_compatibility_tools::value::PhpArray::new()
             }
 
             fn instance_of(&self, class: &str) -> bool {
@@ -203,8 +203,13 @@ macro_rules! request_exception_class {
             fn call_method(
                 &self,
                 name: &str,
-                _arguments: &[php_value::Value],
-            ) -> Option<Result<php_value::Value, php_value::Thrown>> {
+                _arguments: &[php2rs_compatibility_tools::value::Value],
+            ) -> Option<
+                Result<
+                    php2rs_compatibility_tools::value::Value,
+                    php2rs_compatibility_tools::value::Thrown,
+                >,
+            > {
                 $crate::exception::call_exception_method(self, name).map(Ok)
             }
         }
