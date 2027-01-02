@@ -18,7 +18,8 @@ use crate::exception::{
 /// `Psr\Http\Client\RequestExceptionInterface`.
 const PSR_REQUEST_EXCEPTION_INTERFACE: &str = "Psr\\Http\\Client\\RequestExceptionInterface";
 
-/// `Http\Client\Exception\HttpException`.
+/// `Http\Client\Exception\HttpException`: the server answered, but with an
+/// error. It has the response.
 pub struct HttpException {
     message: PhpString,
     code: i64,

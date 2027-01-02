@@ -21,7 +21,8 @@ use crate::exception::is_exception;
 use crate::promise::http_rejected_promise::HttpRejectedPromise;
 use crate::promise::{argument_type_error, is_instance_of};
 
-/// `Http\Client\Promise\HttpFulfilledPromise`.
+/// `Http\Client\Promise\HttpFulfilledPromise`: a promise that already has its
+/// response.
 pub struct HttpFulfilledPromise {
     response: Value,
     this: Weak<Self>,

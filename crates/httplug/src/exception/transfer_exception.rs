@@ -10,7 +10,8 @@ use psr_http_client::ClientExceptionInterface;
 
 use crate::exception::{EXCEPTION_METHODS, Exception, call_exception_method, instance_of};
 
-/// `Http\Client\Exception\TransferException`.
+/// `Http\Client\Exception\TransferException`: the base class of the errors of a
+/// transfer.
 #[derive(Default)]
 pub struct TransferException {
     message: PhpString,
