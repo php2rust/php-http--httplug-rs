@@ -22,7 +22,8 @@ use crate::exception::{EXCEPTION_INTERFACE, is_exception};
 use crate::promise::argument_type_error;
 use crate::promise::http_fulfilled_promise::HttpFulfilledPromise;
 
-/// `Http\Client\Promise\HttpRejectedPromise`.
+/// `Http\Client\Promise\HttpRejectedPromise`: a promise that already has its
+/// exception.
 pub struct HttpRejectedPromise {
     exception: Value,
     this: Weak<Self>,

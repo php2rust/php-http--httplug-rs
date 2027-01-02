@@ -3,15 +3,17 @@ name = "php2rs-php-http-httplug"
 # This crate's own version, then the version of php-http/httplug it ports.
 version = "0.1.0+2.4.1"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
 autotests = false
-description = "Port of php-http/httplug to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of php-http/httplug: the HTTPlug interfaces of synchronous and asynchronous HTTP clients, with their errors and promises. Part of https://php2rust.io. Source: https://github.com/php2rust/php-http--httplug-rs. Original: https://github.com/php-http/httplug"
 repository = "https://github.com/php2rust/php-http--httplug-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "php-http", "httplug"]
+categories = ["web-programming::http-client", "asynchronous"]
 include = ["/src", "/README.md", "/LICENSE*"]
 
 [dependencies]

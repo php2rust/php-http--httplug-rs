@@ -4,12 +4,43 @@
 
 _php2rust is an independent project. It is not affiliated with, or endorsed by, the authors of the original PHP software._
 
-# php-http/httplug
+# php2rs-php-http-httplug
 
-A port of `php-http/httplug` 2.4.1 (`5cad7318`),
-the HTTPlug client interfaces and exceptions, which symfony/http-client's
-`HttplugClient` uses. MIT; php-http/httplug copyright Eric GELOEN and the
-PHP HTTP Team. Unofficial.
+An unofficial Rust port of
+[php-http/httplug](https://github.com/php-http/httplug) 2.4.1: the HTTPlug
+interfaces of synchronous and asynchronous HTTP clients, with their errors and
+promises.
+
+[Documentation](https://docs.rs/php2rs-php-http-httplug) ·
+[Source](https://github.com/php2rust/php-http--httplug-rs/tree/main/crates/httplug) ·
+[Original PHP package](https://github.com/php-http/httplug)
+
+```toml
+[dependencies]
+php2rs-php-http-httplug = "0.1.0"
+php2rs-php-fig-http-message = "0.1.0"
+php2rs-php-http-promise = "0.1.0"
+```
+
+```rust
+use php2rs_php_fig_http_message::RequestInterface;
+use php2rs_php_http_httplug::HttpAsyncClient;
+use php2rs_php_http_promise::{PromiseRef, Throws};
+
+/// Sends all the requests and does not wait for the responses.
+fn send_all<R: RequestInterface>(
+    client: &dyn HttpAsyncClient<R>,
+    requests: &[R],
+) -> Throws<Vec<PromiseRef>> {
+    requests
+        .iter()
+        .map(|request| client.send_async_request(request))
+        .collect()
+}
+```
+
+Not affiliated with or endorsed by the PHP HTTP Team. MIT, as the original:
+see LICENSE and LICENSE-UPSTREAM for the licenses and copyright notices.
 
 ## Status
 
